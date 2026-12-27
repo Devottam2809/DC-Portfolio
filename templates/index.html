@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}dev — portfolio{% endblock %}
+
+{% block content %}
+<section class="py-12">
+  <p class="font-mono text-sm opacity-70 mb-2">// hello, world</p>
+  <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-4">
+    I build things for the <span class="gaming-accent">web</span> and the <span style="color:var(--accent)">machine</span>.
+  </h1>
+  <p class="max-w-2xl text-lg opacity-80">
+    A developer who loves clean systems, fast feedback loops and the occasional 3 AM gaming session.
+    Welcome to my corner of the internet.
+  </p>
+  <div class="mt-6 flex gap-3">
+    <a href="#projects" class="px-4 py-2 rounded-md bg-[var(--accent)] text-white font-medium hover:opacity-90 transition">View projects</a>
+    <a href="#contact" class="px-4 py-2 rounded-md border border-gray-300 dark:border-gray-700 font-medium hover:border-[var(--accent-hover)] transition">Get in touch</a>
+  </div>
+</section>
+
+<section id="about" class="py-12 border-t border-gray-200 dark:border-gray-800">
+  <h2 class="text-2xl font-semibold mb-4 font-mono"># about</h2>
+  <p class="max-w-3xl opacity-80">
+    I'm a Python developer with a soft spot for well-crafted tools, terminal aesthetics and game dev.
+    I enjoy bridging the gap between backend logic and polished frontends, and I'm always chasing the
+    next interesting problem — whether that's a new framework, a shader trick, or a boss fight.
+  </p>
+  <div class="mt-6 flex flex-wrap gap-2">
+    {% for skill in skills %}
+    <span class="px-3 py-1 rounded-full text-sm font-mono border border-gray-300 dark:border-gray-700">{{ skill }}</span>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="projects" class="py-12 border-t border-gray-200 dark:border-gray-800">
+  <h2 class="text-2xl font-semibold mb-6 font-mono"># projects</h2>
+  <div class="grid gap-6 md:grid-cols-2">
+    {% for p in projects %}
+    <article class="project-card rounded-lg border border-gray-200 dark:border-gray-800 p-5 bg-[var(--bg)]">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="font-semibold text-lg">{{ p.title }}</h3>
+        <span class="text-xs font-mono px-2 py-0.5 rounded
+          {% if p.tag == 'gaming' %}bg-[var(--gaming)]/15 text-[var(--gaming)]{% else %}bg-[var(--accent)]/15 text-[var(--accent)]{% endif %}">
+          {{ p.tag }}
+        </span>
+      </div>
+      <p class="opacity-80 text-sm mb-3">{{ p.desc }}</p>
+      <div class="flex flex-wrap gap-1.5 mb-3">
+        {% for s in p.stack %}
+        <code class="text-xs px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-800">{{ s }}</code>
+        {% endfor %}
+      </div>
+      <a href="{{ p.link }}" class="text-sm font-mono">view →</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="contact" class="py-12 border-t border-gray-200 dark:border-gray-800">
+  <h2 class="text-2xl font-semibold mb-4 font-mono"># contact</h2>
+  <p class="opacity-80 mb-4">Say hi — I'm always up for a chat about tech, games, or both.</p>
+  <div class="flex gap-4 font-mono text-sm">
+    <a href="mailto:hello@example.com">email</a>
+    <a href="https://github.com" target="_blank" rel="noopener">github</a>
+    <a href="https://twitter.com" target="_blank" rel="noopener">twitter</a>
+  </div>
+  <pre class="mt-6 p-4 rounded-lg bg-gray-100 dark:bg-gray-900 text-sm overflow-x-auto"><code>$ python app.py
+ * Running on http://127.0.0.1:5000
+ * Press CTRL+C to quit</code></pre>
+</section>
+{% endblock %}
