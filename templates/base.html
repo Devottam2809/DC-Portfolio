@@ -40,12 +40,24 @@
     <nav class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
       <a href="/" class="font-mono font-semibold tracking-tight">&lt;dev /&gt;<span class="blink text-[var(--gaming)]">_</span></a>
       <div class="flex items-center gap-4">
-        <a href="#projects" class="text-sm hover:text-[var(--accent-hover)]">Projects</a>
-        <a href="#about" class="text-sm hover:text-[var(--accent-hover)]">About</a>
-        <a href="#contact" class="text-sm hover:text-[var(--accent-hover)]">Contact</a>
+        <a href="#projects" class="text-sm hover:text-[var(--accent-hover)] flex items-center gap-1">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M3 12h18M3 17h18" /></svg>
+          Projects
+        </a>
+        <a href="#about" class="text-sm hover:text-[var(--accent-hover)] flex items-center gap-1">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+          About
+        </a>
+        <a href="#contact" class="text-sm hover:text-[var(--accent-hover)] flex items-center gap-1">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+          Contact
+        </a>
         <button id="themeToggle" aria-label="Toggle theme"
-          class="px-3 py-1 rounded-md border border-gray-300 dark:border-gray-700 text-sm font-mono hover:border-[var(--accent-hover)] transition">
-          <span id="themeIcon">🌙</span>
+          class="px-3 py-1 rounded-md border border-gray-300 dark:border-gray-700 text-sm font-mono hover:border-[var(--accent-hover)] transition flex items-center gap-1">
+          <span id="themeIcon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+          </span>
         </button>
       </div>
     </nav>
@@ -62,17 +74,11 @@
   <script>
     (function () {
       const btn = document.getElementById('themeToggle');
-      const icon = document.getElementById('themeIcon');
       const root = document.documentElement;
-      function updateIcon() {
-        icon.textContent = root.classList.contains('dark') ? '☀️' : '🌙';
-      }
-      updateIcon();
       btn.addEventListener('click', function () {
         root.classList.toggle('dark');
         const isDark = root.classList.contains('dark');
         try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
-        updateIcon();
       });
     })();
   </script>
