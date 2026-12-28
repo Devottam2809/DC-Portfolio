@@ -57,3 +57,110 @@ body::before {
 @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
 
 .gaming-accent { color: var(--gaming); }
+
+/* ========================================================================
+   Custom cursor
+   ======================================================================== */
+@media (pointer: fine) {
+  html, body, a, button { cursor: none; }
+
+  .cursor-dot {
+    position: fixed;
+    top: 0; left: 0;
+    width: 8px; height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: 50%;
+    background: var(--accent-hover);
+    box-shadow: 0 0 10px var(--accent-hover);
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: difference;
+    transition: width .2s, height .2s, margin .2s, background .2s;
+  }
+  .cursor-dot.cursor-hover {
+    width: 14px; height: 14px;
+    margin: -7px 0 0 -7px;
+    background: var(--gaming);
+    box-shadow: 0 0 14px var(--gaming);
+  }
+
+  .cursor-ring {
+    position: fixed;
+    top: 0; left: 0;
+    width: 36px; height: 36px;
+    margin: -18px 0 0 -18px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-hover);
+    pointer-events: none;
+    z-index: 9998;
+    transition: width .25s ease, height .25s ease, margin .25s ease, border-color .25s ease, transform .05s linear;
+    opacity: .8;
+  }
+  .cursor-ring.cursor-hover {
+    width: 64px; height: 64px;
+    margin: -32px 0 0 -32px;
+    border-color: var(--gaming);
+    opacity: 1;
+    background: rgba(255, 107, 107, .08);
+  }
+  .cursor-ring.cursor-click {
+    width: 24px; height: 24px;
+    margin: -12px 0 0 -12px;
+  }
+  .cursor-ring.cursor-scrolling {
+    border-style: dashed;
+    animation: ring-spin .6s linear infinite;
+  }
+  .cursor-ring.cursor-link-click {
+    animation: link-click .45s ease-out;
+    border-color: var(--accent);
+  }
+  @keyframes ring-spin { to { transform: rotate(360deg); } }
+  @keyframes link-click {
+    0% { box-shadow: 0 0 0 0 var(--accent); }
+    100% { box-shadow: 0 0 0 18px transparent; }
+  }
+
+  .cursor-trail {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9997;
+    transform: translate(-50%, -50%);
+    animation: trail-fade .6s ease-out forwards;
+  }
+  @keyframes trail-fade {
+    0% { opacity: .9; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(.2); }
+  }
+
+  .cursor-ripple-layer { position: fixed; inset: 0; pointer-events: none; z-index: 9996; }
+  .cursor-ripple {
+    position: absolute;
+    width: 12px; height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-hover);
+    left: var(--x, 0); top: var(--y, 0);
+    animation: ripple .6s ease-out forwards;
+  }
+  .cursor-ripple { left: 0; top: 0; transform: translate(var(--lx), var(--ly)); }
+  @keyframes ripple {
+    0% { transform: translate(var(--lx), var(--ly)) scale(1); opacity: .9; }
+    100% { transform: translate(var(--lx), var(--ly)) scale(6); opacity: 0; }
+  }
+
+  .cursor-burst {
+    position: absolute;
+    width: 6px; height: 6px;
+    margin: -3px 0 0 -3px;
+    border-radius: 50%;
+    left: 0; top: 0;
+    animation: burst .55s ease-out forwards;
+  }
+  @keyframes burst {
+    0% { transform: translate(var(--lx), var(--ly)) scale(1); opacity: 1; }
+    100% { transform: translate(calc(var(--lx) + var(--dx)), calc(var(--ly) + var(--dy))) scale(0); opacity: 0; }
+  }
+}
+
