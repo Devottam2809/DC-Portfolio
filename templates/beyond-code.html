@@ -45,3 +45,44 @@
 </section>
 
 {% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="{{ url_for('static', filename='hanging-spiderman.css') }}" />
+<div class="spiderman-hanger swing" id="spidey" aria-label="Spider-Man hanging">
+  <div class="web move"></div>
+  <div class="shoot"></div>
+  <svg class="char" width="46" height="58" viewBox="0 0 46 58" xmlns="http://www.w3.org/2000/svg" role="img">
+    <ellipse cx="23" cy="14" rx="11" ry="12" fill="#e53935"/>
+    <path d="M14 12 Q23 6 32 12" stroke="#1a1a2e" stroke-width="1.2" fill="none"/>
+    <ellipse cx="19" cy="13" rx="2.6" ry="3.2" fill="#fff"/>
+    <ellipse cx="27" cy="13" rx="2.6" ry="3.2" fill="#fff"/>
+    <ellipse cx="19" cy="13" rx="1.3" ry="1.8" fill="#1a1a2e"/>
+    <ellipse cx="27" cy="13" rx="1.3" ry="1.8" fill="#1a1a2e"/>
+    <path d="M12 26 Q23 22 34 26 L32 44 Q23 48 14 44 Z" fill="#1e3a8a"/>
+    <path d="M23 26 L23 44" stroke="#e53935" stroke-width="1.5"/>
+    <circle cx="23" cy="34" r="2" fill="#e53935"/>
+    <path d="M12 27 Q6 22 10 18" stroke="#e53935" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M34 27 Q40 22 36 18" stroke="#e53935" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M16 44 Q12 52 14 57" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M30 44 Q34 52 32 57" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M14 57 L12 56" stroke="#e53935" stroke-width="2"/>
+    <path d="M32 57 L34 56" stroke="#e53935" stroke-width="2"/>
+  </svg>
+  <div class="tooltip">Friendly Neighborhood Gamer 🕷️</div>
+</div>
+<script>
+(function(){
+  const el = document.getElementById('spidey');
+  if(!el) return;
+  let shooting = false;
+  el.addEventListener('mouseenter', ()=>{ el.classList.add('swing-fast'); el.classList.remove('swing'); });
+  el.addEventListener('mouseleave', ()=>{ if(!shooting){ el.classList.remove('swing-fast'); el.classList.add('swing'); }});
+  el.addEventListener('click', ()=>{
+    if(shooting) return;
+    shooting = true;
+    el.classList.add('shooting');
+    setTimeout(()=>{ el.classList.remove('shooting'); shooting=false; el.classList.remove('swing-fast'); el.classList.add('swing'); }, 500);
+  });
+})();
+</script>
+{% endblock %}

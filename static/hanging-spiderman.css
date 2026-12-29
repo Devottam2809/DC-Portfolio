@@ -1,0 +1,91 @@
+/* Hanging Spider-Man isolated component */
+.spiderman-hanger {
+  position: fixed;
+  top: 0;
+  right: 6vw;
+  z-index: 15;
+  pointer-events: auto;
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.spiderman-hanger .web {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1.5px;
+  height: 90px;
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, rgba(120,120,120,0.9), rgba(120,120,120,0.35));
+  opacity: 0.55;
+}
+
+.dark .spiderman-hanger .web { opacity: 0.7; background: linear-gradient(to bottom, rgba(220,220,220,0.85), rgba(220,220,220,0.35)); }
+
+.spiderman-hanger .char {
+  position: absolute;
+  top: 88px;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,0.35));
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.spiderman-hanger.swing { animation: spidey-swing 4s ease-in-out infinite; }
+.spiderman-hanger.swing-fast { animation: spidey-swing 2s ease-in-out infinite; }
+.spiderman-hanger .web.move { animation: web-sway 4s ease-in-out infinite; }
+
+@keyframes spidey-swing {
+  0% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+  100% { transform: rotate(-6deg); }
+}
+@keyframes web-sway {
+  0% { transform: translateX(-50%) skewX(-3deg); }
+  50% { transform: translateX(-50%) skewX(3deg); }
+  100% { transform: translateX(-50%) skewX(-3deg); }
+}
+
+.spiderman-hanger .tooltip {
+  position: absolute;
+  top: 150px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 11px;
+  font-family: 'Fira Code', monospace;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(0,0,0,0.7);
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+.spiderman-hanger:hover .tooltip { opacity: 1; }
+.spiderman-hanger:hover.swing { animation: spidey-swing 2s ease-in-out infinite; }
+
+/* web shoot effect */
+.spiderman-hanger .shoot {
+  position: absolute;
+  top: 95px;
+  left: 50%;
+  width: 2px;
+  height: 0;
+  background: rgba(200,200,200,0.9);
+  transform: translateX(-50%);
+  transition: height .25s ease;
+  opacity: 0;
+}
+.spiderman-hanger.shooting .shoot { height: 60px; opacity: 1; }
+
+@media (max-width: 640px) {
+  .spiderman-hanger { right: 4vw; }
+  .spiderman-hanger .web { height: 60px; }
+  .spiderman-hanger .char { top: 58px; transform: translateX(-50%) scale(0.75); }
+  .spiderman-hanger .tooltip { top: 110px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spiderman-hanger.swing, .spiderman-hanger.swing-fast, .spiderman-hanger .web.move { animation: none; }
+}
