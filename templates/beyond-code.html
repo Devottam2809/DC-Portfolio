@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Beyond Code · dev{% endblock %}
+
+{% block content %}
+<section class="py-12">
+  <p class="font-mono text-sm opacity-70 mb-2">// side quest</p>
+  <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-4">
+    Beyond Code
+  </h1>
+  <p class="max-w-2xl text-lg opacity-80">
+    When I'm not building systems or debugging at 3 AM, you'll find me exploring
+    everything else that feeds the craft — gaming, hardware tinkering, music,
+    and the odd rabbit hole that starts with "I wonder if I can…"
+  </p>
+  <div class="mt-10 flex gap-3">
+    <a href="/" class="px-4 py-2 rounded-md bg-[var(--accent)] text-white font-medium hover:opacity-90 transition">Back home</a>
+  </div>
+</section>
+
+<section id="activity" class="py-12 border-t border-gray-200 dark:border-gray-800">
+  <h2 class="text-2xl font-semibold mb-6 font-mono"># activity log</h2>
+  <div class="space-y-6 max-w-3xl">
+    <div class="border-l-2 border-[var(--gaming)] pl-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+        <h3 class="font-semibold text-lg">Neon Drift leaderboard</h3>
+        <span class="text-xs font-mono opacity-70">ongoing</span>
+      </div>
+      <p class="text-sm font-mono opacity-70 mb-2">Chasing top-10 times on the synthwave circuit. Personal best: sub-1:42.</p>
+    </div>
+    <div class="border-l-2 border-[var(--gaming)] pl-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+        <h3 class="font-semibold text-lg">Pixel Quest combat rework</h3>
+        <span class="text-xs font-mono opacity-70">prototype</span>
+      </div>
+      <p class="text-sm font-mono opacity-70 mb-2">Turn-based combat with status effects. Still deciding on the AP economy.</p>
+    </div>
+    <div class="border-l-2 border-[var(--accent)] pl-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+        <h3 class="font-semibold text-lg">Mechanical keyboard build</h3>
+        <span class="text-xs font-mono opacity-70">planned</span>
+      </div>
+      <p class="text-sm font-mono opacity-70 mb-2">60% case, linear switches, and a custom keycap set. Waiting on parts.</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -43,7 +43,12 @@ SKILLS = [
 
 @app.route("/")
 def index():
-    return render_template("index.html", projects=PROJECTS, skills=SKILLS)
+    return render_template("index.html", projects=PROJECTS, skills=SKILLS, page="portfolio")
+
+
+@app.route("/beyond-code")
+def beyond_code():
+    return render_template("beyond-code.html", page="beyond-code")
 
 
 @app.route("/health")
