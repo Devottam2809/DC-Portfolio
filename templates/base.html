@@ -70,8 +70,22 @@
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="max-w-5xl mx-auto px-4 py-6 text-sm opacity-60 font-mono">
-    © {{ 2025 }} · built with Flask + Tailwind · <span class="gaming-accent">gg wp</span>
+  <footer id="siteFooter" class="relative w-full overflow-hidden border-t border-gray-200 dark:border-gray-800">
+    <img class="footer-bg w-full h-auto block" src="{{ url_for('static', filename='footer.png') }}" alt="" aria-hidden="true" />
+    <div class="footer-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent dark:from-black/80 dark:via-black/50" aria-hidden="true"></div>
+    <div class="absolute inset-0 flex flex-col items-center justify-end pb-8 px-4 text-sm font-mono">
+      <div class="footer-content text-white/80 text-center">
+        © {{ 2025 }} · built with Flask + Tailwind · <span class="gaming-accent">gg wp</span>
+      </div>
+      <div class="mt-4 flex items-center gap-3">
+        <a href="https://www.linkedin.com/in/devottam" target="_blank" rel="noopener" aria-label="LinkedIn"
+           class="px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-white backdrop-blur transition">LinkedIn</a>
+        <a href="mailto:hello@example.com" aria-label="Email"
+           class="px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-white backdrop-blur transition">Gmail</a>
+        <a href="https://www.instagram.com/devottam" target="_blank" rel="noopener" aria-label="Instagram"
+           class="px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-white backdrop-blur transition">Instagram</a>
+      </div>
+    </div>
   </footer>
 
   <script>
