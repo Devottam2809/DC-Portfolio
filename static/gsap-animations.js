@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. Scroll-triggered reveal for About / Projects / Contact
   //    Each element fades + slides up as it enters the viewport.
   // ------------------------------------------------------------------
-  const sections = ['#about', '#projects', '#contact'];
+  const sections = ['#about', '#experience', '#projects', '#contact'];
   sections.forEach((id) => {
     const section = document.querySelector(id);
     if (!section) return;
