@@ -2,18 +2,33 @@
 {% block title %}Beyond Code · dev{% endblock %}
 
 {% block content %}
-<section class="py-12">
-  <p class="font-mono text-sm opacity-70 mb-2">// side quest</p>
-  <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-4">
-    Beyond Code
-  </h1>
-  <p class="max-w-2xl text-lg opacity-80">
-    When I'm not building systems or debugging at 3 AM, you'll find me exploring
-    everything else that feeds the craft — gaming, hardware tinkering, music,
-    and the odd rabbit hole that starts with "I wonder if I can…"
-  </p>
-  <div class="mt-10 flex gap-3">
-    <a href="/" class="px-4 py-2 rounded-md bg-[var(--accent)] text-white font-medium hover:opacity-90 transition">Back home</a>
+<style>
+  @keyframes bc-marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .bc-marquee-track { animation: bc-marquee 40s linear infinite; display: flex; width: max-content; }
+</style>
+<div class="overflow-hidden border-b border-gray-200 dark:border-gray-800 bg-black/5 dark:bg-white/5 py-2 mb-4 -mx-4 px-4">
+  <div class="bc-marquee-track gap-10">
+    {% set games = ["Call of Duty: Warzone","GTA V","God of War","Forza Horizon 5","Valorant","Deadshot.io","Apex Legends","Cyberpunk 2077","Elden Ring","Minecraft","Rocket League","FIFA 24","Spider-Man 2","Halo Infinite","Overwatch 2"] %}
+    {% for g in games %}<span class="font-mono text-sm opacity-80 shrink-0">{{ g }}</span>{% endfor %}
+    {% for g in games %}<span class="font-mono text-sm opacity-80 shrink-0">{{ g }}</span>{% endfor %}
+  </div>
+</div>
+<section class="py-12 relative overflow-hidden">
+  <img src="{{ url_for('static', filename='beyond-code2.png') }}" alt="" aria-hidden="true"
+       class="absolute right-0 top-0 h-full w-auto max-w-[45%] object-contain opacity-75 pointer-events-none select-none" />
+  <div class="relative z-10">
+    <p class="font-mono text-sm opacity-70 mb-2">// side quest</p>
+    <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-4">
+      Beyond Code
+    </h1>
+    <p class="max-w-2xl text-lg opacity-80">
+      When I'm not building systems or debugging at 3 AM, you'll find me exploring
+      everything else that feeds the craft — gaming, hardware tinkering, music,
+      and the odd rabbit hole that starts with "I wonder if I can…"
+    </p>
+    <div class="mt-10 flex gap-3">
+      <a href="/" class="px-4 py-2 rounded-md bg-[var(--accent)] text-white font-medium hover:opacity-90 transition">Back home</a>
+    </div>
   </div>
 </section>
 
