@@ -36,8 +36,9 @@ PROJECTS = [
 ]
 
 SKILLS = [
-    "Python", "Flask", "JavaScript", "Tailwind CSS", "PostgreSQL",
-    "Docker", "Linux", "Git", "htmx", "REST APIs",
+    "Python", "Flask", "TailwindCSS", "Excel", "NumPy", "Pandas",
+    "Matplotlib", "PowerBI", "Git", "ClaudeCode", "IncidentManagement",
+    "CriticalIncidentManagement", "ProblemManagement",
 ]
 
 
