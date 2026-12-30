@@ -39,6 +39,18 @@
   </script>
 </head>
 <body class="min-h-screen relative z-10">
+  <!-- Loading screen - matches the dev/gamer theme of the site -->
+  <div id="loading-screen" class="fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-[var(--bg)] text-[var(--text)] transition-opacity duration-800">
+    <div class="relative text-center">
+      <div class="font-mono text-3xl font-bold tracking-tight mb-1">loading</div>
+      <div class="font-mono text-sm opacity-60 mt-3" id="loading-status">booting kernel...</div>
+      <div class="mt-6 w-64 h-1 rounded overflow-hidden border border-gray-300 dark:border-gray-700 bg-gray-200 dark:bg-gray-800">
+        <div id="loading-bar" class="h-full bg-[var(--gaming)] w-0 shadow-[0_0_12px_var(--gaming)]"></div>
+      </div>
+      <div class="mt-2 font-mono text-xs opacity-50" id="loading-pct">0%</div>
+    </div>
+  </div>
+
   <header class="sticky top-0 z-20 backdrop-blur bg-[var(--bg)]/80 border-b border-gray-200 dark:border-gray-800">
     <nav class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
       <a href="/" class="font-mono font-semibold tracking-tight">&lt;dev /&gt;<span class="blink text-[var(--gaming)]">_</span></a>
@@ -115,6 +127,52 @@
   </script>
   <script src="{{ url_for('static', filename='gsap-animations.js') }}"></script>
   <script src="{{ url_for('static', filename='cursor.js') }}"></script>
+  <script>
+    (function () {
+      const screen = document.getElementById('loading-screen');
+      const bar = document.getElementById('loading-bar');
+      const pct = document.getElementById('loading-pct');
+      const status = document.getElementById('loading-status');
+      const messages = [
+        'booting kernel...',
+        'loading modules...',
+        'initializing data pipeline...',
+        'rendering world...',
+        'gg wp, ready.'
+      ];
+      let progress = 0;
+      let msgIdx = 0;
+      const startTime = Date.now();
+      const MIN_MS = 3500;
+      const timer = setInterval(function () {
+        progress += Math.random() * 12 + 6;
+        if (progress > 100) progress = 100;
+        bar.style.width = progress + '%';
+        pct.textContent = Math.floor(progress) + '%';
+        if (progress > (msgIdx + 1) * 20 && msgIdx < messages.length - 1) {
+          msgIdx++;
+          status.textContent = messages[msgIdx];
+        }
+        if (progress >= 100 && Date.now() - startTime >= MIN_MS) {
+          clearInterval(timer);
+          status.textContent = messages[messages.length - 1];
+          setTimeout(function () {
+            screen.style.opacity = '0';
+            screen.style.pointerEvents = 'none';
+            setTimeout(function () { screen.remove(); }, 850);
+          }, 500);
+        }
+      }, 160);
+      // Hard cap: never trap the user behind the loading screen
+      setTimeout(function () {
+        if (screen.parentNode) {
+          screen.style.opacity = '0';
+          screen.style.pointerEvents = 'none';
+          setTimeout(function () { screen.remove(); }, 850);
+        }
+      }, 8000);
+    })();
+  </script>
   {% block scripts %}{% endblock %}
 </body>
 </html>
