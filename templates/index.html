@@ -287,4 +287,69 @@
   }
 })();
 </script>
+
+<!-- Floating tool bubbles (Home page only) -->
+<div id="tool-bubbles" aria-hidden="true">
+  <div class="tb-bubble" style="--right: 4%; --dur: 6s; --delay: 0s;">
+    <img src="/assets/claude%20code.webp" alt="" loading="lazy" />
+  </div>
+  <div class="tb-bubble" style="--right: 16%; --dur: 7.5s; --delay: 1.4s;">
+    <img src="/assets/gemini.webp" alt="" loading="lazy" />
+  </div>
+  <div class="tb-bubble" style="--right: 8%; --dur: 6.8s; --delay: 2.8s;">
+    <img src="/assets/figma.webp" alt="" loading="lazy" />
+  </div>
+  <div class="tb-bubble" style="--right: 22%; --dur: 8s; --delay: 0.7s;">
+    <img src="/assets/gpt.webp" alt="" loading="lazy" />
+  </div>
+  <div class="tb-bubble" style="--right: 12%; --dur: 7s; --delay: 3.6s;">
+    <img src="/assets/canva.webp" alt="" loading="lazy" />
+  </div>
+  <div class="tb-bubble" style="--right: 18%; --dur: 6.4s; --delay: 5s;">
+    <img src="/assets/google%20nano%20banana.webp" alt="" loading="lazy" />
+  </div>
+</div>
+
+<style>
+  #tool-bubbles {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    pointer-events: none;
+  }
+  #tool-bubbles .tb-bubble {
+    position: absolute;
+    width: 74px;
+    height: 74px;
+    right: var(--right);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 30% 30%, #1f1a14, #0a0a0f);
+    border: 1px solid rgba(249, 115, 22, 0.5);
+    box-shadow: 0 0 18px rgba(249, 115, 22, 0.35), inset 0 0 14px rgba(249, 115, 22, 0.15);
+    backdrop-filter: blur(6px);
+    animation: tbFlow var(--dur, 6s) ease-in-out var(--delay, 0s) infinite;
+    will-change: transform, opacity;
+  }
+  #tool-bubbles .tb-bubble img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.6));
+  }
+  @keyframes tbFlow {
+    0%   { transform: translateY(100vh) scale(0.6); opacity: 0; }
+    20%  { transform: translateY(100vh) scale(1); opacity: 1; }
+    75%  { transform: translateY(-10vh) scale(1); opacity: 1; }
+    100% { transform: translateY(-10vh) scale(2.2); opacity: 0; }
+  }
+  @media (max-width: 640px) {
+    #tool-bubbles { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #tool-bubbles { display: none; }
+  }
+</style>
 {% endblock %}

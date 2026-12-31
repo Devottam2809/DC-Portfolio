@@ -53,11 +53,17 @@ def beyond_code():
 
 
 GAMES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "games")
+ASSETS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
 
 
 @app.route("/assets/games/<path:filename>")
 def game_image(filename):
     return send_from_directory(GAMES_DIR, filename)
+
+
+@app.route("/assets/<path:filename>")
+def asset_file(filename):
+    return send_from_directory(ASSETS_DIR, filename)
 
 
 @app.route("/health")
