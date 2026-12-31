@@ -151,4 +151,140 @@
   </div>
 </section>
 
+<!-- Claude Code Floating Bubble (Home page only) -->
+<div id="claude-bubble" aria-hidden="true">
+  <div class="cb-particles"></div>
+  <div class="cb-glow"></div>
+  <div class="cb-core">
+    <svg class="cb-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path fill="#f97316" d="M12 2l2.4 4.9 5.4 .8-3.9 3.8 .9 5.4-4.8-2.5-4.8 2.5 .9-5.4-3.9-3.8 5.4-.8z"/>
+    </svg>
+    <span class="cb-label">Claude Code</span>
+  </div>
+</div>
+
+<style>
+  #claude-bubble {
+    position: fixed;
+    right: 28px;
+    bottom: -140px;
+    z-index: 9000;
+    pointer-events: none;
+    opacity: 0;
+    width: 150px;
+    height: 150px;
+    will-change: transform, opacity;
+  }
+  #claude-bubble .cb-glow {
+    position: absolute;
+    inset: -30px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(249,115,22,0.45) 0%, rgba(249,115,22,0) 70%);
+    filter: blur(18px);
+    animation: cbPulse 3s ease-in-out infinite;
+  }
+  #claude-bubble .cb-core {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: radial-gradient(circle at 30% 30%, #1f1a14, #0a0a0f);
+    border: 1px solid rgba(249,115,22,0.5);
+    box-shadow: 0 0 30px rgba(249,115,22,0.35), inset 0 0 20px rgba(249,115,22,0.15);
+    backdrop-filter: blur(8px);
+  }
+  #claude-bubble .cb-logo { width: 44px; height: 44px; filter: drop-shadow(0 0 8px #f97316); }
+  #claude-bubble .cb-label {
+    font-family: 'Fira Code', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #fdba74;
+    text-transform: uppercase;
+  }
+  #claude-bubble .cb-particles {
+    position: absolute;
+    inset: -60px;
+    pointer-events: none;
+  }
+  #claude-bubble .cb-particles span {
+    position: absolute;
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: #f97316;
+    box-shadow: 0 0 8px #f97316;
+    opacity: 0;
+    animation: cbFloat 4s ease-in-out infinite;
+  }
+  #claude-bubble .cb-particles span:nth-child(1){left:10%;top:20%;animation-delay:0s;}
+  #claude-bubble .cb-particles span:nth-child(2){left:85%;top:30%;animation-delay:1s;}
+  #claude-bubble .cb-particles span:nth-child(3){left:25%;top:80%;animation-delay:2s;}
+  #claude-bubble .cb-particles span:nth-child(4){left:75%;top:75%;animation-delay:3s;}
+  #claude-bubble .cb-particles span:nth-child(5){left:50%;top:5%;animation-delay:1.5s;}
+  #claude-bubble .cb-particles span:nth-child(6){left:15%;top:55%;animation-delay:2.5s;}
+
+  @keyframes cbPulse {
+    0%,100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.12); opacity: 1; }
+  }
+  @keyframes cbFloat {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 0.9; }
+    80% { opacity: 0.9; }
+    100% { transform: translateY(-40px); opacity: 0; }
+  }
+  #claude-bubble.cb-enter {
+    animation: cbRise 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes cbRise {
+    0% { bottom: -140px; opacity: 0; transform: scale(0.6); }
+    60% { opacity: 1; transform: scale(1.05); }
+    100% { bottom: 32px; opacity: 1; transform: scale(1); }
+  }
+  #claude-bubble.cb-hover {
+    animation: cbHover 4s ease-in-out infinite;
+  }
+  @keyframes cbHover {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @media (max-width: 640px) {
+    #claude-bubble { width: 110px; height: 110px; right: 12px; }
+    #claude-bubble .cb-logo { width: 32px; height: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #claude-bubble, #claude-bubble * { animation: none !important; transition: none !important; }
+    #claude-bubble { opacity: 0 !important; display: none; }
+  }
+</style>
+
+<script>
+(function () {
+  const bubble = document.getElementById('claude-bubble');
+  if (!bubble) return;
+  // particles
+  const p = bubble.querySelector('.cb-particles');
+  for (let i = 0; i < 6; i++) {
+    const s = document.createElement('span');
+    p.appendChild(s);
+  }
+  // trigger after load
+  function start() {
+    bubble.classList.add('cb-enter');
+    bubble.addEventListener('animationend', function handler() {
+      bubble.classList.remove('cb-enter');
+      bubble.classList.add('cb-hover');
+      bubble.removeEventListener('animationend', handler);
+    });
+  }
+  if (document.readyState === 'complete') {
+    setTimeout(start, 600);
+  } else {
+    window.addEventListener('load', function () { setTimeout(start, 600); });
+  }
+})();
+</script>
 {% endblock %}

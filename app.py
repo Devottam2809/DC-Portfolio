@@ -1,5 +1,5 @@
 import os
-from flask import Flask, render_template
+from flask import Flask, render_template, send_from_directory
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-secret-key-change-me")
@@ -50,6 +50,14 @@ def index():
 @app.route("/beyond-code")
 def beyond_code():
     return render_template("beyond-code.html", page="beyond-code")
+
+
+GAMES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "games")
+
+
+@app.route("/assets/games/<path:filename>")
+def game_image(filename):
+    return send_from_directory(GAMES_DIR, filename)
 
 
 @app.route("/health")
