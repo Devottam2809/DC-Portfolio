@@ -127,29 +127,58 @@
   </div>
 </section>
 
-<section id="projects" class="py-12 border-t border-gray-200 dark:border-gray-800">
+<section id="projects" class="py-16 border-t border-gray-200 dark:border-gray-800 relative">
   <h2 class="text-2xl font-semibold mb-6 font-mono"># projects</h2>
-  <div class="grid gap-6 md:grid-cols-2">
+
+  <div class="relative max-w-5xl mx-auto">
     {% for p in projects %}
-    <article class="project-card rounded-lg border border-gray-200 dark:border-gray-800 p-5 bg-[var(--bg)]">
-      <div class="flex items-center justify-between mb-2">
-        <h3 class="font-semibold text-lg">{{ p.title }}</h3>
-        <span class="text-xs font-mono px-2 py-0.5 rounded
-          {% if p.tag == 'gaming' %}bg-[var(--gaming)]/15 text-[var(--gaming)]{% else %}bg-[var(--accent)]/15 text-[var(--accent)]{% endif %}">
-          {{ p.tag }}
-        </span>
+    {% set reverse = loop.index0 % 2 == 1 %}
+    <div class="game-row {% if reverse %}reverse{% endif %}">
+      <div class="img-col">
+        <div class="game-img flex items-center justify-center" style="background: linear-gradient(135deg, rgba(124,58,237,0.25), rgba(16,185,129,0.15));">
+          <span class="font-mono text-2xl font-bold opacity-60">{{ p.title[:2] | upper }}</span>
+        </div>
       </div>
-      <p class="opacity-80 text-sm mb-3">{{ p.desc }}</p>
-      <div class="flex flex-wrap gap-1.5 mb-3">
-        {% for s in p.stack %}
-        <code class="text-xs px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-800">{{ s }}</code>
-        {% endfor %}
+      <div class="info-col">
+        <div class="flex items-center gap-3 mb-2">
+          <h3 class="text-2xl font-bold">{{ p.title }}</h3>
+          <span class="status-badge {% if p.tag == 'gaming' %}status-ongoing{% else %}status-completed{% endif %}">
+            {{ p.tag | upper }}
+          </span>
+        </div>
+        <p class="text-sm opacity-80 mb-3">{{ p.desc }}</p>
+        <div class="stat-grid">
+          {% for s in p.stack %}
+          <div class="stat"><div class="stat-label">stack</div><div class="stat-value text-sm">{{ s }}</div></div>
+          {% endfor %}
+        </div>
+        <div class="mt-4">
+          <a href="{{ p.link }}" class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-emerald-400/40 bg-emerald-500/10 text-emerald-300 font-mono text-sm tracking-wider hover:bg-emerald-500/20 transition-all duration-300">view →</a>
+        </div>
       </div>
-      <a href="{{ p.link }}" class="text-sm font-mono">view →</a>
-    </article>
+    </div>
     {% endfor %}
   </div>
 </section>
+
+<style>
+  .gaming-title::after { background: var(--gaming, #10b981); }
+  .game-row { display:grid; grid-template-columns: 1fr; gap:1.5rem; margin-bottom:4rem; align-items:center; }
+  @media(min-width:768px){ .game-row { grid-template-columns: 1fr 1fr; } .game-row.reverse .img-col { order:2; } .game-row.reverse .info-col { order:1; } }
+  .game-img { width:100%; border-radius:16px; object-fit:cover; aspect-ratio:16/9; box-shadow:0 20px 50px rgba(0,0,0,.5); transition:transform .6s ease; display:flex; align-items:center; justify-content:center; }
+  .game-row:hover .game-img { transform:scale(1.03); }
+  .info-col { position:relative; }
+  .status-badge { display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:999px; font-size:11px; font-family:monospace; letter-spacing:.08em; }
+  .status-completed { background:rgba(16,185,129,.15); color:#34d399; border:1px solid rgba(16,185,129,.3); }
+  .status-ongoing { background:rgba(124,58,237,.15); color:#a78bfa; border:1px solid rgba(124,58,237,.3); }
+  .stat-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:.5rem; margin:1rem 0; }
+  .stat { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:10px; padding:.6rem .8rem; }
+  .stat-label { font-size:10px; opacity:.6; font-family:monospace; text-transform:uppercase; }
+  .stat-value { font-size:1.1rem; font-weight:600; }
+  .section-title { position:relative; display:inline-block; }
+  .section-title::after { content:''; position:absolute; left:0; bottom:-6px; width:0; height:3px; background: var(--accent,#7c3aed); transition: width 0.8s ease; }
+  .section-title.in-view::after { width:100%; }
+</style>
 
 <!-- Claude Code Floating Bubble (Home page only) -->
 <div id="claude-bubble" aria-hidden="true">
