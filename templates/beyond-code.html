@@ -1,6 +1,32 @@
 {% extends "base.html" %}
 {% block title %}Beyond Code · dev{% endblock %}
 
+{% block footer %}
+<footer id="contact" class="relative w-full overflow-hidden border-t border-gray-200 dark:border-gray-800 min-h-[420px]">
+  <img class="absolute inset-0 w-full h-full object-cover block" src="{{ url_for('static', filename='Untitled-Design.png') }}" alt="" aria-hidden="true" />
+  <div class="absolute inset-0 bg-white/70 dark:bg-black/40" aria-hidden="true"></div>
+  <div class="relative z-10 flex flex-col items-center justify-center gap-6 px-4 py-16 text-center font-mono">
+    <div class="max-w-3xl">
+      <h2 class="text-2xl md:text-3xl font-semibold mb-3 text-slate-900 dark:text-white">let's keep it going</h2>
+      <p class="text-slate-600 dark:text-slate-300 text-sm dark:text-white">Got a project, a question, or just want to talk games? Pick whichever channel suits you.</p>
+    </div>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <a href="mailto:devottam2809@gmail.com" aria-label="Email"
+         class="px-4 py-2 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-700 hover:border-[var(--accent)] hover:text-[var(--accent)] transition font-mono">devottam2809@gmail.com</a>
+      <a href="https://www.linkedin.com/in/devottam-chakraborty/" target="_blank" rel="noopener" aria-label="LinkedIn"
+         class="px-4 py-2 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-700 hover:border-[var(--accent)] hover:text-[var(--accent)] transition font-mono">LinkedIn</a>
+      <a href="https://github.com/devottam2809" target="_blank" rel="noopener" aria-label="GitHub"
+         class="px-4 py-2 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-700 hover:border-[var(--accent)] hover:text-[var(--accent)] transition font-mono">GitHub</a>
+      <a href="https://www.instagram.com/__its_dc__" target="_blank" rel="noopener" aria-label="Instagram"
+         class="px-4 py-2 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-700 hover:border-[var(--accent)] hover:text-[var(--accent)] transition font-mono">@__its_dc__</a>
+    </div>
+    <div class="text-slate-500 dark:text-slate-400 text-xs dark:text-white">
+      © {{ 2025 }} · built with Flask + Tailwind · <span class="gaming-accent">gg wp</span>
+    </div>
+  </div>
+</footer>
+{% endblock %}
+
 {% block content %}
 <style>
   @keyframes bc-marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
@@ -47,7 +73,7 @@
   .section-title.in-view::after { width:100%; }
 </style>
 
-<div class="overflow-hidden border-b border-gray-200 dark:border-gray-800 bg-black/5 dark:bg-white/5 py-2 mb-4 -mx-4 px-4">
+<div class="overflow-hidden border-b border-gray-200 dark:border-gray-800 bg-cover bg-center py-2 mb-4 -mx-4 px-4 bg-black/10 dark:bg-white/10">
   <div class="bc-marquee-track gap-10">
     {% set games = ["Call of Duty: Warzone","GTA V","God of War","Forza Horizon 5","Valorant","Deadshot.io","Apex Legends","Cyberpunk 2077","Elden Ring","Minecraft","Rocket League","FIFA 24","Spider-Man 2","Halo Infinite","Overwatch 2"] %}
     {% for g in games %}<span class="font-mono text-sm opacity-80 shrink-0">{{ g }}</span>{% endfor %}
@@ -57,20 +83,23 @@
 
 <!-- HERO -->
 <section class="py-12 relative overflow-hidden" id="hero">
-  <img src="{{ url_for('static', filename='beyond-code2.png') }}" alt="" aria-hidden="true"
-       class="absolute right-0 top-0 h-full w-auto max-w-[45%] object-contain opacity-75 pointer-events-none select-none hero-img" />
-  <div class="relative z-10">
-    <p class="font-mono text-sm opacity-70 mb-2 reveal">// side quest</p>
-    <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-4 reveal">
-      Beyond Code
-    </h1>
-    <p class="max-w-2xl text-lg opacity-80 reveal">
-      When I'm not building systems or debugging at 3 AM, you'll find me exploring
-      everything else that feeds the craft — gaming, hardware tinkering, music,
-      and the odd rabbit hole that starts with "I wonder if I can…"
-    </p>
-    <div class="mt-10 flex gap-3 reveal">
-      <a href="/" class="px-4 py-2 rounded-md bg-[var(--accent)] text-white font-medium hover:opacity-90 transition">Back home</a>
+  <div class="flex flex-col md:flex-row items-center gap-8 relative z-10">
+    <div class="flex-1 min-w-0">
+      <p class="font-mono text-sm opacity-70 mb-2 reveal">// side quest</p>
+      <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-4 reveal">
+        Beyond Code
+      </h1>
+      <p class="max-w-2xl text-lg opacity-80 reveal">
+        When I'm not building systems or debugging at 3 AM, you'll find me exploring
+        everything else that feeds the craft — gaming, hardware tinkering, music,
+        and the odd rabbit hole that starts with "I wonder if I can…"
+      </p>
+      <div class="mt-10 flex gap-3 reveal">
+        <a href="/" class="px-4 py-2 rounded-md bg-[var(--accent)] text-white font-medium hover:opacity-90 transition">Back home</a>
+      </div>
+    </div>
+    <div class="shrink-0 reveal-right">
+      <img src="{{ url_for('static', filename='beyond-code2.png') }}" alt="Beyond Code hero" class="max-w-sm w-full rounded-2xl shadow-2xl object-cover">
     </div>
   </div>
 </section>
@@ -159,7 +188,7 @@
     <path d="M14 57 L12 56" stroke="#e53935" stroke-width="2"/>
     <path d="M32 57 L34 56" stroke="#e53935" stroke-width="2"/>
   </svg>
-  <div class="tooltip">Friendly Neighborhood Gamer 🕷️</div>
+  <div class="tooltip">Friendly Neighborhood Spiderman 🕷️</div>
 </div>
 
 <script>
