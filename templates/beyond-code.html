@@ -133,37 +133,227 @@
 </section>
 
 <!-- GAMING ZONE -->
-<section id="gaming" class="py-16 border-t border-gray-200 dark:border-gray-800">
-  <h2 class="text-2xl font-semibold mb-2 font-mono section-title reveal">Gaming Zone</h2>
-  <p class="text-sm opacity-70 mb-8 reveal">Where the reflexes get trained.</p>
-  <div class="gaming-zone">
-    <div class="game-card reveal-left">
-      <div class="blob"></div>
-      <h3 class="font-semibold text-lg mb-1">deadshot.io</h3>
-      <p class="text-sm opacity-70 mb-3">Chasing top-10 times on the synthwave circuit. PB: sub-1:42.</p>
-      <span class="text-xs font-mono opacity-70">ongoing</span>
-    </div>
-    <div class="game-card reveal-right">
-      <div class="blob"></div>
-      <h3 class="font-semibold text-lg mb-1">Pixel Quest</h3>
-      <p class="text-sm opacity-70 mb-3">Turn-based combat with status effects. Tuning the AP economy.</p>
-      <span class="text-xs font-mono opacity-70">prototype</span>
-    </div>
-    <div class="game-card reveal-left">
-      <div class="blob"></div>
-      <h3 class="font-semibold text-lg mb-1">Minecraft</h3>
-      <p class="text-sm opacity-70 mb-3">Redstone bases, automated farms, iron golem factories.</p>
-      <span class="text-xs font-mono opacity-70">ongoing</span>
-    </div>
-    <div class="game-card reveal-right">
-      <div class="blob"></div>
-      <h3 class="font-semibold text-lg mb-1">Valorant / Warzone</h3>
-      <p class="text-sm opacity-70 mb-3">Tactical shooters for the aim and the tilt.</p>
-      <span class="text-xs font-mono opacity-70">ongoing</span>
-    </div>
+<section id="gaming" class="py-16 border-t border-gray-200 dark:border-gray-800 relative">
+  <div class="text-center mb-12 reveal">
+    <h2 class="text-3xl md:text-4xl font-bold font-mono section-title gaming-title">Gaming Zone</h2>
+    <p class="text-sm opacity-70 mt-3">My 2026 gaming journal — a cinematic log of worlds explored.</p>
   </div>
+
+  <div id="gaming-timeline" class="relative max-w-5xl mx-auto"></div>
 </section>
 
+<style>
+  .gaming-title::after { background: var(--gaming, #10b981); }
+  .game-row { display:grid; grid-template-columns: 1fr; gap:1.5rem; margin-bottom:4rem; align-items:center; }
+  @media(min-width:768px){ .game-row { grid-template-columns: 1fr 1fr; } .game-row.reverse .img-col { order:2; } .game-row.reverse .info-col { order:1; } }
+  .game-img { width:100%; border-radius:16px; object-fit:cover; aspect-ratio:16/9; box-shadow:0 20px 50px rgba(0,0,0,.5); transition:transform .6s ease; }
+  .game-row:hover .game-img { transform:scale(1.03); }
+  .info-col { position:relative; }
+  .status-badge { display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:999px; font-size:11px; font-family:monospace; letter-spacing:.08em; }
+  .status-completed { background:rgba(16,185,129,.15); color:#34d399; border:1px solid rgba(16,185,129,.3); }
+  .status-ongoing { background:rgba(124,58,237,.15); color:#a78bfa; border:1px solid rgba(124,58,237,.3); }
+  .status-ongoing .dot { width:6px;height:6px;border-radius:50%;background:#a78bfa;animation:pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.4)} }
+  .stat-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:.5rem; margin:1rem 0; }
+  .stat { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:10px; padding:.6rem .8rem; }
+  .stat-label { font-size:10px; opacity:.6; font-family:monospace; text-transform:uppercase; }
+  .stat-value { font-size:1.1rem; font-weight:600; }
+  .heatmap-wrap { margin-top:1rem; padding:1rem; background:rgba(0,0,0,.3); border:1px solid rgba(255,255,255,.08); border-radius:12px; opacity:0; max-height:0; overflow:hidden; transition:opacity .4s ease, max-height .4s ease, margin .4s ease; }
+  .game-row:hover .heatmap-wrap { opacity:1; max-height:400px; margin-top:1rem; }
+  .heatmap-grid { display:grid; grid-template-columns: repeat(12, 1fr); gap:3px; }
+  .heatmap-col { display:grid; grid-template-rows: repeat(7, 1fr); gap:3px; }
+  .heat-cell { width:100%; aspect-ratio:1; border-radius:2px; background:rgba(255,255,255,.05); }
+  .heat-1 { background:rgba(16,185,129,.25); }
+  .heat-2 { background:rgba(16,185,129,.45); }
+  .heat-3 { background:rgba(16,185,129,.7); }
+  .heat-4 { background:rgba(16,185,129,1); }
+  .heatmap-legend { display:flex; align-items:center; gap:6px; font-size:10px; font-family:monospace; opacity:.6; margin-top:.5rem; }
+  .legend-cell { width:10px;height:10px;border-radius:2px; }
+  .heatmap-meta { display:flex; justify-content:space-between; font-size:11px; font-family:monospace; opacity:.7; margin-bottom:.5rem; }
+</style>
+
+<script>
+const GAMES = [
+  {
+    title: "GTA VI",
+    image: "gta6.avif",
+    year: 2026,
+    description: "Return to Vice City in Rockstar's next open-world epic — a sprawling crime saga of heists, ambition and consequence.",
+    status: "ONGOING",
+    stats: [
+      { label: "Missions", value: "14 / 50" },
+      { label: "Explored", value: "38%" },
+      { label: "Hours", value: "26h" },
+      { label: "Collectibles", value: "18 / 100" }
+    ],
+    totalHours: 26,
+    activeDay: "Sat",
+    heatmap: [0,0,0,0,0,4,2,0,0,0,0,0,3,1,0,0,4,0,0,1,3,0,0,0,0,0,0,1,0,2,0,0,0,0,0,0,1,4,0,0,1,0,0,0,3,0,0,0,0,0,0,0,1,1,3,1,0,2,1,1,0,0,0,1,0,0,0,0,1,1,4,4,0,4,0,2,0,0,0,0,0,4,3,0]
+  },
+  {
+    title: "Resident Evil Requiem",
+    image: "residen.jpg",
+    year: 2026,
+    description: "A new nightmare unfolds as survival horror returns with tense exploration, brutal encounters and a haunting mystery.",
+    status: "ONGOING",
+    stats: [
+      { label: "Chapters", value: "12" },
+      { label: "Collectibles", value: "34" },
+      { label: "Completion", value: "96%" },
+      { label: "Hours", value: "17h" }
+    ],
+    totalHours: 17,
+    activeDay: "Sun",
+    heatmap: [0,4,0,0,0,2,0,1,0,0,1,0,0,3,4,0,0,0,0,0,0,0,0,0,0,0,2,0,1,0,0,0,2,0,1,1,2,0,0,0,4,0,0,1,0,0,0,1,1,0,0,0,2,2,4,0,0,1,0,0,1,1,2,1,1,2,3,0,1,0,0,3,0,0,0,0,1,0,0,0,0,0,4,0]
+  },
+  {
+    title: "Phantom Blade Zero",
+    image: "phantom.jpg",
+    year: 2026,
+    description: "A wuxia action RPG blending lightning-fast swordplay with a dark, cinematic tale of vengeance.",
+    status: "COMPLETED",
+    stats: [
+      { label: "Bosses", value: "24" },
+      { label: "Combat %", value: "91%" },
+      { label: "Hours", value: "38h" },
+      { label: "Side Quests", value: "16" }
+    ],
+    totalHours: 38,
+    activeDay: "Sat",
+    heatmap: [0,3,0,0,0,2,3,0,2,3,0,3,0,2,0,1,4,0,0,0,3,1,2,0,0,4,1,2,2,0,0,0,2,0,1,3,3,0,1,0,0,0,1,1,0,0,0,0,3,0,0,2,1,0,3,1,0,2,0,0,0,1,4,1,0,1,0,4,1,0,0,0,0,1,0,0,3,0,1,0,0,0,1,2]
+  },
+  {
+    title: "007 First Light",
+    image: "first light.webp",
+    year: 2026,
+    description: "Step into Bond's origin story — espionage, stealth and globe-trotting missions in a modern spy thriller.",
+    status: "COMPLETED",
+    stats: [
+      { label: "Missions", value: "18" },
+      { label: "Stealth %", value: "87%" },
+      { label: "Hours", value: "21h" },
+      { label: "Gadgets", value: "12" }
+    ],
+    totalHours: 21,
+    activeDay: "Fri",
+    heatmap: [0,0,3,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,4,1,1,0,0,0,0,1,2,0,1,0,0,0,0,0,1,0,0,0,0,1,3,0,1,0,1,0,0,2,0,0,0,1,0,1,0,0,0,2,0,2,0,2,1,0,0,0,0,2,1,0,0,0,0,0,0,1,0,2,3,2,0,0,1]
+  },
+  {
+    title: "The Last of Us Part II",
+    image: "lastof us2.jpg",
+    year: 2026,
+    description: "A brutal, emotional journey of revenge and redemption through a post-apocalyptic world.",
+    status: "COMPLETED",
+    stats: [
+      { label: "Chapters", value: "46" },
+      { label: "Collectibles", value: "127" },
+      { label: "Completion", value: "100%" },
+      { label: "Hours", value: "32h" }
+    ],
+    totalHours: 32,
+    activeDay: "Sun",
+    heatmap: [3,1,2,0,0,1,1,0,0,0,0,3,2,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,1,0,0,0,4,0,0,0,0,0,3,0,4,3,2,0,0,0,3,3,1,2,0,0,0,4,0,0,0,1,1,1,3,0,0,2,4,1,0,0,2,4,0,0,0,0,3,0,0,0,1,4,2,1,1]
+  },
+  {
+    title: "Call of Duty: Black Ops 7",
+    image: "blackops2.jpg",
+    year: 2026,
+    description: "High-octane military shooter with cinematic campaign beats and relentless multiplayer firefights.",
+    status: "COMPLETED",
+    stats: [
+      { label: "Matches", value: "186" },
+      { label: "Kills", value: "2,847" },
+      { label: "MP Hours", value: "64h" },
+      { label: "Prestige", value: "3" }
+    ],
+    totalHours: 82,
+    activeDay: "Sun",
+    heatmap: [0,1,0,0,3,3,2,0,0,0,2,0,1,1,1,0,4,1,1,3,1,0,0,1,0,0,0,1,0,0,2,0,1,2,0,3,0,0,4,3,1,1,3,1,0,0,0,3,0,2,3,0,1,1,0,4,0,0,3,0,0,2,2,0,0,0,0,1,0,1,2,4,0,0,1,1,2,0,0,0,1,0,1,2]
+  },
+  {
+    title: "Marvel's Spider-Man 2",
+    image: "spiderman2.jpeg",
+    year: 2026,
+    description: "Swing through New York as Peter and Miles, facing Venom and a city in crisis.",
+    status: "COMPLETED",
+    stats: [
+      { label: "Missions", value: "33" },
+      { label: "Size Mission", value: "50" },
+      { label: "Collectibles", value: "126" },
+      { label: "Hours", value: "45" }
+    ],
+    totalHours: 45,
+    activeDay: "Sat",
+    heatmap: [0,0,0,0,4,0,0,1,0,0,2,1,0,4,3,0,0,2,0,2,4,3,0,0,0,4,2,1,0,0,0,1,3,1,1,0,0,0,0,2,0,4,2,0,4,2,1,2,0,1,0,2,0,0,3,0,0,0,0,0,0,1,0,0,0,1,4,0,0,0,0,0,4,1,0,0,0,0,0,0,0,0,1,1]
+  }
+];
+
+function heatClass(v){ if(v>=4) return 'heat-4'; if(v>=3) return 'heat-3'; if(v>=2) return 'heat-2'; if(v>=1) return 'heat-1'; return ''; }
+
+const timeline = document.getElementById('gaming-timeline');
+GAMES.forEach((g, i) => {
+  const reverse = i % 2 === 1;
+  const row = document.createElement('div');
+  row.className = 'game-row' + (reverse ? ' reverse' : '');
+  // heatmap cells
+  let cells = '';
+  for (let w = 0; w < 12; w++) {
+    let col = '<div class="heatmap-col">';
+    for (let d = 0; d < 7; d++) {
+      const v = g.heatmap[w*7 + d] || 0;
+      col += `<div class="heat-cell ${heatClass(v)}" title="level ${v}"></div>`;
+    }
+    col += '</div>';
+    cells += col;
+  }
+  const statsHtml = g.stats.map(s => `<div class="stat"><div class="stat-label">${s.label}</div><div class="stat-value">${s.value}</div></div>`).join('');
+  const badgeClass = g.status === 'COMPLETED' ? 'status-completed' : 'status-ongoing';
+  const badgeInner = g.status === 'ONGOING' ? '<span class="dot"></span>ONGOING' : 'COMPLETED';
+  row.innerHTML = `
+    <div class="img-col">
+      <img class="game-img" src="/assets/games/${encodeURIComponent(g.image)}" alt="${g.title}" loading="lazy" />
+    </div>
+    <div class="info-col">
+      <div class="flex items-center gap-3 mb-2">
+        <h3 class="text-2xl font-bold">${g.title}</h3>
+        <span class="status-badge ${badgeClass}">${badgeInner}</span>
+      </div>
+      <div class="text-xs font-mono opacity-60 mb-3">${g.year}</div>
+      <p class="text-sm opacity-80 mb-3">${g.description}</p>
+      <div class="stat-grid">${statsHtml}</div>
+      <div class="heatmap-wrap">
+        <div class="heatmap-meta"><span>Total: ${g.totalHours}h</span><span>Peak: ${g.activeDay}</span></div>
+        <div class="heatmap-grid">${cells}</div>
+        <div class="heatmap-legend">
+          <span>Less</span>
+          <div class="legend-cell heat-cell"></div>
+          <div class="legend-cell heat-cell heat-1"></div>
+          <div class="legend-cell heat-cell heat-2"></div>
+          <div class="legend-cell heat-cell heat-3"></div>
+          <div class="legend-cell heat-cell heat-4"></div>
+          <span>More</span>
+        </div>
+      </div>
+    </div>
+  `;
+  timeline.appendChild(row);
+});
+
+// reveal animations
+if (typeof gsap !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+  document.querySelectorAll('#gaming .game-row').forEach((row, i) => {
+    const imgCol = row.querySelector('.img-col');
+    const infoCol = row.querySelector('.info-col');
+    const fromLeft = i % 2 === 0;
+    gsap.from(imgCol, { x: fromLeft ? -80 : 80, opacity: 0, duration: 1, ease: 'power3.out',
+      scrollTrigger: { trigger: row, start: 'top 80%' } });
+    gsap.from(infoCol, { x: fromLeft ? 80 : -80, opacity: 0, duration: 1, delay: .1, ease: 'power3.out',
+      scrollTrigger: { trigger: row, start: 'top 80%' } });
+  });
+  gsap.from('#gaming .gaming-title', { y: 40, opacity: 0, duration: 1, ease: 'power3.out' });
+}
+</script>
 {% endblock %}
 
 {% block scripts %}
