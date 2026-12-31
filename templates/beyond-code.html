@@ -6,15 +6,6 @@
   @keyframes bc-marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
   .bc-marquee-track { animation: bc-marquee 40s linear infinite; display: flex; width: max-content; }
 
-  .ironman-flyer {
-    position: fixed;
-    z-index: 50;
-    pointer-events: none;
-    will-change: transform;
-    left: 0;
-    top: 0;
-  }
-
   /* motion helpers */
   .reveal { opacity: 0; transform: translateY(40px); }
   .reveal-left { opacity: 0; transform: translateX(-60px); }
@@ -32,20 +23,6 @@
     transform: translateY(-8px) rotateX(2deg);
     box-shadow: 0 20px 40px rgba(0,0,0,0.35);
     border-color: var(--accent, #7c3aed);
-  }
-
-  .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1.25rem; }
-
-  .fitness-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 1rem; }
-  .fitness-tile {
-    position: relative; overflow: hidden; border-radius: 12px; aspect-ratio: 3/4;
-    background: linear-gradient(135deg,#1f2937,#111827);
-  }
-  .fitness-tile img { width:100%; height:100%; object-fit:cover; transition: transform 0.6s ease; }
-  .fitness-tile:hover img { transform: scale(1.12); }
-  .fitness-tile .overlay {
-    position:absolute; inset:0; background: linear-gradient(180deg,transparent 50%,rgba(0,0,0,0.7));
-    display:flex; align-items:flex-end; padding:1rem; color:#fff; font-weight:600;
   }
 
   .gaming-zone { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:1.5rem; }
@@ -126,34 +103,6 @@
   </div>
 </section>
 
-<!-- TECH LAB -->
-<section id="techlab" class="py-16 border-t border-gray-200 dark:border-gray-800">
-  <h2 class="text-2xl font-semibold mb-2 font-mono section-title reveal">Tech Lab</h2>
-  <p class="text-sm opacity-70 mb-8 reveal">Hardware tinkering, builds, and experiments.</p>
-  <div class="tech-grid">
-    <div class="glass-card p-5 reveal-scale">
-      <div class="text-3xl mb-3">⌨️</div>
-      <h3 class="font-semibold mb-1">Mechanical Keyboard</h3>
-      <p class="text-sm opacity-70">60% case, linear switches, custom keycaps. Waiting on parts.</p>
-    </div>
-    <div class="glass-card p-5 reveal-scale">
-      <div class="text-3xl mb-3">🔧</div>
-      <h3 class="font-semibold mb-1">PC Build Tuning</h3>
-      <p class="text-sm opacity-70">Undervolting, fan curves, and cable management rabbit holes.</p>
-    </div>
-    <div class="glass-card p-5 reveal-scale">
-      <div class="text-3xl mb-3">(IServiceProvider) </div>
-      <h3 class="font-semibold mb-1">IoT Experiments</h3>
-      <p class="text-sm opacity-70">Sensors, microcontrollers, and "what if it could talk" projects.</p>
-    </div>
-    <div class="glass-card p-5 reveal-scale">
-      <div class="text-3xl mb-3">🖨️</div>
-      <h3 class="font-semibold mb-1">3D Printing</h3>
-      <p class="text-sm opacity-70">Custom mounts, keycap prototypes, and desk accessories.</p>
-    </div>
-  </div>
-</section>
-
 <!-- GAMING ZONE -->
 <section id="gaming" class="py-16 border-t border-gray-200 dark:border-gray-800">
   <h2 class="text-2xl font-semibold mb-2 font-mono section-title reveal">Gaming Zone</h2>
@@ -186,20 +135,6 @@
   </div>
 </section>
 
-<!-- FITNESS GALLERY -->
-<section id="fitness" class="py-16 border-t border-gray-200 dark:border-gray-800">
-  <h2 class="text-2xl font-semibold mb-2 font-mono section-title reveal">Fitness Gallery</h2>
-  <p class="text-sm opacity-70 mb-8 reveal">Movement keeps the mind sharp.</p>
-  <div class="fitness-gallery">
-    {% for t in ["Morning Run","Gym Day","Hike","Stretch","Cycle","Yoga"] %}
-    <div class="fitness-tile reveal-scale">
-      <img src="{{ url_for('static', filename='beyond-code2.png') }}" alt="{{ t }}" loading="lazy" />
-      <div class="overlay">{{ t }}</div>
-    </div>
-    {% endfor %}
-  </div>
-</section>
-
 {% endblock %}
 
 {% block scripts %}
@@ -226,70 +161,7 @@
   </svg>
   <div class="tooltip">Friendly Neighborhood Gamer 🕷️</div>
 </div>
-<div class="ironman-flyer" aria-hidden="true">
-  <svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="im-red" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#ff5252"/>
-        <stop offset="50%" stop-color="#b71c1c"/>
-        <stop offset="100%" stop-color="#7f0000"/>
-      </linearGradient>
-      <linearGradient id="im-gold" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#ffe082"/>
-        <stop offset="50%" stop-color="#ffd600"/>
-        <stop offset="100%" stop-color="#c49000"/>
-      </linearGradient>
-      <radialGradient id="im-reactor" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#ffffff"/>
-        <stop offset="40%" stop-color="#64ffda"/>
-        <stop offset="100%" stop-color="#004d40" stop-opacity="0.9"/>
-      </radialGradient>
-      <filter id="im-glow" x="-50%" y="-50%" width="200%" height="200%">
-        <feGaussianBlur stdDeviation="2.5" result="b"/>
-        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-    </defs>
-    <ellipse cx="45" cy="86" rx="22" ry="4" fill="#000" opacity="0.25"/>
-    <g filter="url(#im-glow)">
-      <ellipse cx="30" cy="78" rx="6" ry="9" fill="#64ffda" opacity="0.85"/>
-      <ellipse cx="60" cy="78" rx="6" ry="9" fill="#64ffda" opacity="0.85"/>
-      <ellipse cx="30" cy="78" rx="3" ry="5" fill="#ffffff" opacity="0.9"/>
-      <ellipse cx="60" cy="78" rx="3" ry="5" fill="#ffffff" opacity="0.9"/>
-    </g>
-    <path d="M30 52 Q26 60 28 72" stroke="url(#im-red)" stroke-width="9" stroke-linecap="round" fill="none"/>
-    <path d="M60 52 Q64 60 62 72" stroke="url(#im-red)" stroke-width="9" stroke-linecap="round" fill="none"/>
-    <circle cx="28" cy="62" r="4" fill="url(#im-gold)"/>
-    <circle cx="62" cy="62" r="4" fill="url(#im-gold)"/>
-    <path d="M22 72 Q28 68 34 72 Q34 80 28 82 Q22 80 22 72 Z" fill="url(#im-gold)"/>
-    <path d="M56 72 Q62 68 68 72 Q68 80 62 82 Q56 80 56 72 Z" fill="url(#im-gold)"/>
-    <path d="M22 26 Q45 16 68 26 L64 54 Q45 60 26 54 Z" fill="url(#im-red)"/>
-    <path d="M26 30 Q45 22 64 30" stroke="#ffd600" stroke-width="1.5" fill="none" opacity="0.8"/>
-    <path d="M26 46 Q45 52 64 46" stroke="#ffd600" stroke-width="1.5" fill="none" opacity="0.8"/>
-    <line x1="45" y1="24" x2="45" y2="54" stroke="#ffd600" stroke-width="1" opacity="0.6"/>
-    <g filter="url(#im-glow)">
-      <circle cx="45" cy="38" r="8" fill="url(#im-reactor)"/>
-      <circle cx="45" cy="38" r="4" fill="#ffffff" opacity="0.9"/>
-    </g>
-    <path d="M22 28 Q10 38 12 50" stroke="url(#im-red)" stroke-width="9" stroke-linecap="round" fill="none"/>
-    <path d="M68 28 Q80 38 78 50" stroke="url(#im-red)" stroke-width="9" stroke-linecap="round" fill="none"/>
-    <circle cx="22" cy="28" r="5" fill="url(#im-gold)"/>
-    <circle cx="68" cy="28" r="5" fill="url(#im-gold)"/>
-    <path d="M8 48 Q12 44 16 48 Q16 56 12 58 Q8 56 8 48 Z" fill="url(#im-gold)"/>
-    <path d="M74 48 Q78 44 82 48 Q82 56 78 58 Q74 56 74 48 Z" fill="url(#im-gold)"/>
-    <g filter="url(#im-glow)">
-      <circle cx="12" cy="52" r="3" fill="#64ffda" opacity="0.9"/>
-      <circle cx="78" cy="52" r="3" fill="#64ffda" opacity="0.9"/>
-    </g>
-    <ellipse cx="45" cy="14" rx="13" ry="14" fill="url(#im-red)"/>
-    <path d="M34 12 Q45 6 56 12 L54 22 Q45 26 36 22 Z" fill="url(#im-gold)"/>
-    <ellipse cx="39" cy="16" rx="3" ry="2" fill="#1a1a2e"/>
-    <ellipse cx="51" cy="16" rx="3" ry="2" fill="#1a1a2e"/>
-    <ellipse cx="39" cy="16" rx="1.5" ry="1" fill="#64ffda" opacity="0.9"/>
-    <ellipse cx="51" cy="16" rx="1.5" ry="1" fill="#64ffda" opacity="0.9"/>
-    <line x1="41" y1="20" x2="49" y2="20" stroke="#1a1a2e" stroke-width="1.2" stroke-linecap="round"/>
-    <path d="M45 0 L42 6 L48 6 Z" fill="url(#im-gold)"/>
-  </svg>
-</div>
+
 <script>
 (function(){
   const el = document.getElementById('spidey');
@@ -303,29 +175,6 @@
     el.classList.add('shooting');
     setTimeout(()=>{ el.classList.remove('shooting'); shooting=false; el.classList.remove('swing-fast'); el.classList.add('swing'); }, 500);
   });
-})();
-</script>
-<script>
-(function(){
-  const flyer = document.querySelector('.ironman-flyer');
-  if(!flyer || typeof gsap === 'undefined') return;
-  function randomFlight() {
-    const vw = window.innerWidth, vh = window.innerHeight;
-    const startX = Math.random() < 0.5 ? -120 : vw + 120;
-    const endX   = startX < 0 ? vw + 120 : -120;
-    const startY = 60 + Math.random() * (vh * 0.5);
-    const endY   = 60 + Math.random() * (vh * 0.5);
-    const midX   = (startX + endX) / 2 + (Math.random() - 0.5) * 200;
-    const midY   = Math.min(startY, endY) - (80 + Math.random() * 160);
-    const dur    = 6 + Math.random() * 5;
-    const faceRight = endX > startX;
-    gsap.set(flyer, { x: startX, y: startY, scaleX: faceRight ? 1 : -1, rotation: 0 });
-    const tl = gsap.timeline({ onComplete: randomFlight });
-    tl.to(flyer, { x: midX, y: midY, duration: dur * 0.5, ease: 'sine.inOut' });
-    tl.to(flyer, { x: endX, y: endY, duration: dur * 0.5, ease: 'sine.inOut' });
-    gsap.to(flyer, { rotation: faceRight ? 12 : -12, duration: dur * 0.25, ease: 'sine.inOut', yoyo: true, repeat: Math.floor(dur / 0.25) });
-  }
-  randomFlight();
 })();
 </script>
 <script>
